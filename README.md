@@ -32,7 +32,7 @@ for file in *_1.fastq; do
 done
 ```
 ### 2. Splice-aware Alignment (STAR)
-Validated reads were mapped to the human reference genome ([GRCh38 GTF](https://ftp.ensembl.org/pub/release-112/gtf/homo_sapiens/Homo_sapiens.GRCh38.112.chr.gtf.gz ) and [fasta](https://ftp.ensembl.org/pub/release-112/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)) using `run_star_alignment.sh` (see scripts). Index for STAR must to be in `/refs/genomeDir`. We utilized the `--outSAMstrandField intronMotif` parameter to generate the XS tag, which is critical for downstream transcript assembly by StringTie. 
+Validated reads were mapped to the human reference genome (GRCh38 [GTF](https://ftp.ensembl.org/pub/release-112/gtf/homo_sapiens/Homo_sapiens.GRCh38.112.chr.gtf.gz ) and [fasta](https://ftp.ensembl.org/pub/release-112/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)) using `run_star_alignment.sh` (see scripts). Index for STAR must to be in `/refs/genomeDir`. We utilized the `--outSAMstrandField intronMotif` parameter to generate the XS tag, which is critical for downstream transcript assembly by StringTie. 
 
 ### 3. Transcript Assembly & Abundance
  1. Transcripts were assembled for each sample (`run_stringtie_assembly.sh`) and then merged into a master transcriptome to ensure consistency across the study.
